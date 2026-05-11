@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador do Algoritmo Berkeley</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="title">Simulador do Algoritmo Berkeley</h1>
+      <p class="subtitle">
+        Sincronização de relógios em sistemas distribuídos &mdash;
+        <a href="https://pt.wikipedia.org/wiki/Algoritmo_de_Berkeley" target="_blank">Algoritmo de Berkeley</a>
+      </p>
+      <div class="panel">
+        <div class="controls">
+          <div class="section">
+            <h2>Servidor (Coordenador)</h2>
+            <div class="server-info">
+              <div class="icon">S</div>
+              <div class="info">
+                <div class="name">Horário de Referência</div>
+                <div class="desc">Define o tempo base do servidor para o cálculo da média</div>
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="form-label">Horário do servidor:</label>
+              <div class="time-group" data-action="set-server-time">
+                <input type="text" class="time-hh" id="server-hh" value="10" maxlength="2" inputmode="numeric">
+                <span class="time-sep">:</span>
+                <input type="text" class="time-mm" id="server-mm" value="00" maxlength="2" inputmode="numeric">
+              </div>
+            </div>
+          </div>
+          <div class="section">
+            <h2>Clientes</h2>
+            <div class="client-count" id="client-count">0 clientes</div>
+            <div id="client-list"></div>
+            <button class="btn btn-primary btn-sm btn-full" id="btn-add-client">+ Adicionar Cliente</button>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-green" id="btn-run">Executar Algoritmo</button>
+            <button class="btn btn-amber btn-sm" id="btn-example">Exemplo</button>
+            <button class="btn btn-outline btn-sm" id="btn-reset">Reiniciar</button>
+          </div>
+        </div>
+        <div class="vis">
+          <div class="vis-empty" id="vis-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>Configure os parâmetros e execute o algoritmo</span>
+          </div>
+          <div id="vis-content" style="display: none"></div>
+        </div>
+      </div>
+    </div>
+    <script src="js/berkeley/domain.js"></script>
+    <script src="js/berkeley/state.js"></script>
+    <script src="js/berkeley/ui.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
